@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions</title>
+</head>
+<body>
+    <script>
+       function generateRandomMove(){
+        let random=Math.random();
+        let randomMove=3*random;
+        return randomMove;
+       }
+       console.log(generateRandomMove());
+       console.log(generateRandomMove());
+       console.log(generateRandomMove());
+
+       
+                //Default parameter
+       function greeting(name='Rahul'){
+        console.log(`Namaste ${name} uncle`);
+       }
+       greeting();
+       greeting('Subhamoy');
+    </script>
+    <h2 id="display">  </h2>
+</body>
+</html>

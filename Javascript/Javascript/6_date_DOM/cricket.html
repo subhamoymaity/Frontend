@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Game</title>
+    <style>
+        div{
+            text-align: center;
+        }
+        .choice_button{
+            height: 70px;
+            width: 70px;
+            border: none;
+            margin: 10px;
+            background-color: rgb(92, 215, 54);
+            border-radius: 40px;
+        }
+        .choice_image{
+            height: 50px;
+            width: 50px;
+            background-color: rgb(92, 215, 54);
+        }
+        #reset{
+            height:30px;
+            width: 70px;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Bat ball stump game</h1>
+
+
+    <button class="choice_button" onclick=" 
+    let computerChoice=generateComputerChoice();
+    let resultMsg=getResult('Bat',computerChoice);
+    showResult('Bat',computerChoice,resultMsg);
+    "><img src="bat.jpg" alt="bat_image" class="choice_image"></button>
+
+    <button class="choice_button" onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Ball',computerChoice);
+    showResult('Ball',computerChoice,resultMsg);
+    "> <img src="ball.jpg" alt="ball_image" class="choice_image"></button>
+
+    <button class="choice_button" onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Stump',computerChoice);
+    showResult('Stump',computerChoice,resultMsg);
+    "><img src="stumps.jpg" alt="stumps_image" class="choice_image"></button> <br> <br>
+
+    <button id="reset" onclick="localStorage.clear();
+    resetScore();
+    ">Reset</button>
+
+    <h3 id="user_move"></h3>
+    <h3 id="computer_move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+
+    </div>
+    
+    <script>
+        let scoreStr=localStorage.getItem('Score');
+        let Score;
+        resetScore(scoreStr);
+    
+    function resetScore(scoreStr){
+        Score=scoreStr? JSON.parse(scoreStr):{
+            win:0,
+            lost:0,
+            tie:0,  
+        };
+        Score.displayScore=function () {
+            return `Score:---    won: ${Score.win}, lost: ${Score.lost},  Tile: ${Score.tie}`          
+        };
+        showResult();
+    }
+
+
+        function generateComputerChoice(){
+        let randomNumber=Math.random()*3;
+        if(randomNumber>0 && randomNumber<=1){
+            return 'Bat';
+        }else if(randomNumber>1 && randomNumber<=2){
+            return 'Ball';
+        }else{
+            return'Stump';
+        }
+    }
+
+    function getResult(userMove,computerMove){
+
+        if(userMove==='Bat'){
+            if(computerMove==='Ball'){
+                Score.win++;
+                return 'User won';
+            }else if (computerMove==='Bat'){
+                Score.tie++;
+                return `It's a tile`;
+            }else if(computerMove==='Stump'){
+                Score.lost++;
+                return 'computer won';
+            } 
+        }
+        else if(userMove==='Ball'){
+            if(computerMove==='Ball'){
+                Score.tie++;
+                return `It's a tile`;
+            }else if (computerMove==='Bat'){
+                Score.lost++;
+                return `computer won`;
+            }else if(computerMove==='Stump'){
+                Score.win++;
+                return 'User won';
+            }
+        }
+        else{
+            if(computerMove==='Ball'){
+                Score.lost++;
+                return `computer won`;
+            }else if (computerMove==='Bat'){
+                Score.win++;
+                return `User won`;
+            }else if(computerMove==='Stump'){
+                Score.tie++;
+                return `It's a tile`;
+            }
+        }
+    }
+
+    function showResult(userMove,computerMove,result){
+    localStorage.setItem('Score',JSON.stringify(Score));
+
+    document.querySelector('#user_move').innerText=
+    userMove!==undefined ? `You have chossen ${userMove}`:'';
+
+    document.querySelector('#computer_move').innerText=
+    computerMove!==undefined ?`Computer have chossen ${computerMove}`:'';
+
+    document.querySelector('#result').innerText=
+    result!==undefined? `Result is ${result}`:'';
+
+    document.querySelector('#score').innerText=`Score is ${Score.displayScore()}`;
+    
+    }
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        

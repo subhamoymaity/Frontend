@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhamoy_Miaty</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        #click-me{
+            height: 30px;
+            width: 80px;
+        }
+        #click{
+            height: 25px;
+            width: 100px;
+            border-radius: 17px;
+            background-color: chartreuse;
+
+        }
+        #click1{
+            height: 25px;
+            width: 165px;
+            border-radius: 17px;
+            border: 3px dashed black;
+            text-transform: uppercase;
+        }
+        #click2{
+            height: 25px;
+            width: 180px;
+            border-radius: 17px;
+            background-color: chartreuse;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>kg coding</h1>
+    <button id="click-me" onclick="alert('I am clicked')">Click me</button><br><br><hr>
+    
+    <button id="click" onclick=" cartQuantity=cartQuantity+1;
+        document.querySelector('#Cart_summary').innerText='Your bag has '+ cartQuantity+' item';">Add to Bag</button>
+
+    <button id="click1"  onclick=" cartQuantity=cartQuantity-1;
+        document.querySelector('#Cart_summary').innerText=`Your bag has  ${cartQuantity} item `;
+        ">move to WISHLIST</button>
+
+    <button id="click2" onclick="alert('It has been added to the Sale item');">Add 1+1 sell item</button>
+    <h1 id="Cart_summary"></h1>
+
+    <div>
+        <p id="name_display"></p>
+    </div>
+
+
+    
+    <script >
+        let cartQuantity=5;
+        document.querySelector('#Cart_summary').innerText='Your bag has '+ cartQuantity+' item'
+
+
+        const name='Subhamoy Maity'
+        document.querySelector('#name_display').innerText=name;
+        
+        const GSTpercentage=18;
+        let cartValue=Math.round(((15599-(10/100*15599))
+        -272+(2499-(41/100*2499))-29+25+20)*(100+GSTpercentage)/100);
+        console.log(cartValue);
+
+        console.log(eval('45+6'));
+    </script>
+</body>
+</html>

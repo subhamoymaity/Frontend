@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket Game</title>
+    <style>
+      div {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Bat ball stump game</h1>
+
+      <button
+        onclick="
+    let computerChoice=generateComputerChoice();
+    let resultMsg=getResult('Bat',computerChoice);
+    resultDisplay('Bat',computerChoice,resultMsg);
+    "
+      >
+        Bat
+      </button>
+
+      <button
+        onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Ball',computerChoice);
+    resultDisplay('Ball',computerChoice,resultMsg);
+    "
+      >
+        Ball
+      </button>
+
+      <button
+        onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Stump',computerChoice);
+    resultDisplay('Stump',computerChoice,resultMsg);
+    "
+      >
+        Stump
+      </button>
+
+      <h2 id="display"></h2>
+    </div>
+
+    <script>
+      let Score = {
+        win: 0,
+        tie: 0,
+        lost: 0,
+      };
+
+      function generateComputerChoice() {
+        let randomNumber = Math.random() * 3;
+        if (randomNumber > 0 && randomNumber <= 1) {
+          return "Bat";
+        } else if (randomNumber > 1 && randomNumber <= 2) {
+          return "Ball";
+        } else {
+          return "Stump";
+        }
+      }
+
+      function getResult(userMove, computerMove) {
+        if (userMove === "Bat") {
+          if (computerMove === "Ball") {
+            Score.win++;
+            return "User won";
+          } else if (computerMove === "Bat") {
+            Score.tie++;
+            return `It's a tile`;
+          } else if (computerMove === "Stump") {
+            Score.lost++;
+            return "computer won";
+          }
+        } else if (userMove === "Ball") {
+          if (computerMove === "Ball") {
+            Score.tie++;
+            return `It's a tile`;
+          } else if (computerMove === "Bat") {
+            Score.lost++;
+            return `computer won`;
+          } else if (computerMove === "Stump") {
+            Score.win++;
+            return "User won";
+          }
+        } else {
+          if (computerMove === "Ball") {
+            Score.lost++;
+            return `computer won`;
+          } else if (computerMove === "Bat") {
+            Score.win++;
+            return `User won`;
+          } else if (computerMove === "Stump") {
+            Score.tie++;
+            return `It's a tile`;
+          }
+        }
+      }
+      function resultDisplay(userMove, computerMove, result) {
+        // alert(`You have chossen ${userMove}. Computer choice is ${computerMove}
+        // & ${result}`);
+        document.querySelector(
+          "#display"
+        ).innerText = `You have chossen ${userMove}. Computer choice is ${computerMove}
+        ${result}
+        won: ${Score.win}, lost: ${Score.lost},Tile: ${Score.tie}
+        `;
+        //console.log(Score);
+      }
+    </script>
+  </body>
+</html>

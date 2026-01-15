@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+    <script>
+        // let x=0;
+        // let printnum=document.querySelector('#num');
+        // while(x<1){
+        //     printnum.innerText=x;
+        //     console.log(x);
+        //     x=Math.random()*2; 
+        // }
+        //console.log(`Final value of x `+x);
+
+        let num=[1,4,3,6,9,8,3];
+        let sum=0;
+        for(let i=0; i<num.length; i++){ 
+            sum+=num[i];
+        }
+        console.log('Sum of array is '+ sum);
+
+
+        
+        let square=[];  // Empty array
+        for(let i=0; i<num.length; i++){ 
+           // square[i]=num[i]*num[i];
+            square.push([i]*num[i]);
+        }
+        console.log(square);
+    </script>
+</body>
+</html>

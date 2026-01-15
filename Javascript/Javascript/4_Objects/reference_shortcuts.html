@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>Object References & Object Shortcuts</h2>
+    <Script>  
+                        //Object References
+        // let a=5;
+        // let b=8;
+        // console.log(`a=${a}, b=${b}`);
+        // a=8;
+        // console.log(`a=${a}, b=${b}`);
+
+        // let x={num:5};
+        // let y=x;
+        // console.log(`x=${x.num}, y=${y.num}`);
+        // x.num=8;
+        // console.log(`x=${x.num}, y=${y.num}`);
+
+        // let p={pro:'Subhamoy'};
+        // let q={pro:'Subhamoy'}; 
+        // console.log(p==q);
+        // console.log(p===q);   
+//For comparing exact value of object , read "deep equels" from  MDN
+
+                //Object Shortcuts
+            let product={
+            company: 'Mango',
+            price: 300,
+            Item_name: 'T_shirt',
+            'Item_name':'T-shirt',
+        };
+        // let {company}=product;
+        // console.log(company);
+        let {company,price,Item_name}=product;  //doing de-structuring 
+        console.log(company);
+        console.log(price);
+        console.log(Item_name);
+
+    
+    </Script>
+</body>
+</html>

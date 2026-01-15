@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice </title>
+</head>
+<body>
+    
+
+    <script>
+        function oddEven(number){
+            if((number%2)==0){
+                return 'Even';
+            }else{
+                return 'Odd';
+            }
+        }
+        console.log(oddEven(4));
+        console.log(oddEven(3));
+
+        function isOdd(number){
+            let rem=number%2;
+            let isOdd=rem==1;
+            return isOdd;
+        }
+        console.log(isOdd(4));
+        console.log(isOdd(3)); 
+        
+        function larger(num1,num2){
+            return num1>num2? num1: num2;
+        }
+        console.log(larger(4,5));
+        console.log(larger(345,76)); 
+
+
+        function toFahrenheit(celsiusValue){
+            let f=9/5*celsiusValue+32;
+            return f;
+        }
+        console.log(toFahrenheit(38));
+    </script>
+</body>
+</html>

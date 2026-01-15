@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice </title>
+    <style>
+        #My-button{
+            height: 30px;
+            width: 50px;
+            font-size: large;
+            border-radius: 10px;
+        }
+        .js-odd{
+            background-color: aqua;
+        }
+        .js-even{
+            background-color: lawngreen;
+        }
+    </style>
+</head>
+<body>
+    <h3 id="greeting"></h3>
+
+    <button id="My-button" onclick="buttonPressed();"></button>
+    <script>
+        let noofClicked=localStorage.getItem('noofClicked')||0;
+        
+        function buttonPressed(){
+            noofClicked++;
+            localStorage.setItem('noofClicked',noofClicked)
+            updateButton()
+        }
+            
+        function updateButton(){
+            let button=document.querySelector('#My-button');
+            
+            if(noofClicked % 2===0){
+                button.classList.add('js-even');
+                button.classList.remove('js-odd')
+            }
+            else{
+                button.classList.add('js-odd');
+                button.classList.remove('js-even')
+            }
+            button.innerText=noofClicked;
+        }
+
+        updateButton();
+
+
+
+
+        function doGreeting(personName='dear'){
+            let date=new Date();
+        let hours=date.getHours();
+        let heading = document.querySelector('#greeting');
+        console.log(hours);
+        if(hours>5 && hours<=12){
+            heading.innerText=`Good Morning ${personName}`;
+        }else if(hours>12 && hours<=18){
+            heading.innerText=`Good Afternoon ${personName}`;
+        }else if(hours>18 && hours<=21){
+            heading.innerText=`Good Evening ${personName}`;
+        }else{
+            heading.innerText=`Good Night ${personName}`;
+        }
+        }
+        doGreeting('Subhmamoy');
+    </script>
+</body>
+</html>

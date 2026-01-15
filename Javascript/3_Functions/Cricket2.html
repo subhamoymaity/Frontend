@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Game</title>
+    <style>
+        div{
+            text-align: center;
+        }
+    </style>
+</head>
+<!-- Create a method for comparing user choice & Showing result alert -->
+<body>      
+    <div>
+        <h1>Bat ball stump game</h1>
+
+    <button onclick="
+    let computerChoice=generateComputerChoice();
+    let resultMsg=getResult('Bat',computerChoice);
+    resultDisplay('Bat',computerChoice,resultMsg);
+    ">Bat</button>
+
+    <button onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Ball',computerChoice);
+    resultDisplay('Ball',computerChoice,resultMsg);
+    ">Ball</button>
+
+    <button  onclick="
+    computerChoice=generateComputerChoice();
+    resultMsg=getResult('Stump',computerChoice);
+    resultDisplay('Stump',computerChoice,resultMsg);
+    ">Stump</button>
+
+    <h2 id="display"></h2>
+    </div>
+    
+    <script>
+        function generateComputerChoice(){
+        let randomNumber=Math.random()*3;
+        if(randomNumber>0 && randomNumber<=1){
+            return 'Bat';
+        }else if(randomNumber>1 && randomNumber<=2){
+            return 'Ball';
+        }else{
+            return'Stump';
+        }
+    }
+
+    function getResult(userMove,computerMove){
+
+        if(userMove==='Bat'){
+            if(computerMove==='Ball'){
+                return 'User won';
+            }else if (computerMove==='Bat'){
+                return `It's a tile`;
+            }else if(computerMove==='Stump'){
+                return 'computer won';
+            } 
+        }
+        else if(userMove==='Ball'){
+            if(computerMove==='Ball'){
+                return `It's a tile`;
+            }else if (computerMove==='Bat'){
+                return `computer won`;
+            }else if(computerMove==='Stump'){
+                return 'User won';
+            }
+        }
+        else{
+            if(computerMove==='Ball'){
+                return `computer won`;
+            }else if (computerMove==='Bat'){
+                return `User won`;
+            }else if(computerMove==='Stump'){
+                return `It's a tile`;
+            }
+        }
+    }
+    function resultDisplay(userMove,computerMove,result){
+        // alert(`You have chossen ${userMove}. Computer choice is ${computerMove} 
+        // & ${result}`);
+        //hello
+        document.querySelector('#display').innerText=`You have chossen ${userMove}. Computer choice is ${computerMove} 
+        & ${result}`;
+    }
+    </script>
+</body>
+</html>
