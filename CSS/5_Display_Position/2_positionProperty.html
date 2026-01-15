@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position Property</title>
+    <style>
+        .box{
+            width: 150px;
+            height: 150px;
+            margin: 30px;
+            border: solid black 5px;
+            background-color: aqu;
+            font-size: 30px;
+            text-align: center;
+        }
+        #box1{
+            position: static;
+            background-color: aqua;
+            /* z-index: 2; */
+        }
+        #box2{
+            background-color: tomato;
+            position: relative;
+            top: 30px;
+            left: 130px;
+            
+        }
+        #box3{
+            background-color: purple;
+            position: absolute;
+            top: 30px;
+            left: 130px;
+            /* z-index: 0; */
+        }
+        #box4{
+            position: fixed;
+            left: 100px;
+            top: 286px;
+            background-color: rgb(87, 87, 183);
+        }
+    </style>
+</head>
+<body>
+    <div id="box1" class="box">1.Static</div>
+    <div id="box2" class="box">2.Relative</div>
+    <div id="box3" class="box">3.Absolute</div>
+    <div id="box4" class="box">4.Fixed</div>
+    <!-- For checking Fixed property & making Scrollable  -->
+    <div class="box" >Box</div>
+    <div class="box">Box</div>
+    <div class="box">Box</div>
+    <div class="box">Box</div>
+</body>
+</html>

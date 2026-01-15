@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Set 6</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        nav a {
+            text-decoration: none;
+        }
+        nav{
+            display: flex;
+            justify-content:space-around ;
+            height: 30px;
+            padding-top: 5px;
+        }
+        img{
+            height: 100px;
+        }
+        header{
+            background-color: burlywood;
+        }
+        #image_container{
+            border: solid 4px rgb(9, 5, 5);
+            height: 150px;
+            display: flex;
+            justify-content: center;   /*change main axis */
+            align-items: center;    /*change cross axis */
+
+        }
+        .box{
+            height: 70px;
+            width: 70px;
+            border: 2px solid black;
+            flex-shrink: 0;
+        }
+        #box_container{
+            border: 3px solid black;
+            display: flex;
+            justify-content: space-around;
+            height: 80px;
+            width: 250px;
+        }
+        #box2{
+            flex-grow: 1;
+            flex-shrink: 1;
+        }
+        #media_box{
+            height: 50px;
+            width: 50px;
+            background-color: green;
+            border: 2px solid black;
+        }
+        @media screen and (min-width: 600px){
+            #media_box{
+            background-color: blue;
+        }
+        }
+        @media screen and (min-width: 500px)and (max-width: 700px){
+            #media_box{
+            background-color: red;
+        }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Product</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Suport</a>
+        </nav>
+    </header>
+    <main>
+        <div id="image_container">
+            <img src="download.jpg" alt="fire image">
+        </div>
+        <div id="box_container">
+            <div id="box1" class="box">box1</div>
+            <div id="box2" class="box">box2</div>
+            <div id="box3" class="box">box3</div>
+        </div>
+        <div id="media_box">
+            media_box
+        </div>
+    </main>
+</body>
+</html>

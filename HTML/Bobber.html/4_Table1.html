@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p style="background-color: red; display: inline;"><b>Basic Table by HTML</b></p>
+    <table border="2">
+        <caption>Student information</caption>
+        <thead>
+            <th>Student ID</th>
+            <th>Student name</th>
+            <th>Gender</th>
+            <th>Age</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1234</td>
+                <td>Rahul
+                <td>male</td>
+                <td>20</td>
+            </tr>      
+            <tr>
+                <td>1235</td>
+                <td>Pratim</td>
+                <td>male</td>
+                <td>23</td>
+            </tr>
+            <tr>
+                <td>1236</td>
+                <td>Dinda</td>
+                <td>male</td>
+                <td>30</td>
+                
+            </tr>
+            <tr>
+                <td>1237</td>
+                <td>sonali</td>
+                <td>Female</td>
+                <td>19</td>
+            </tr>
+        </tbody>
+    </table>
+    
+
+    <p><b style="color: blue;">Row & column Expand</b></p>
+    <table border="3">
+        <thead>
+            <th>Student ID</th>
+            <th>Student name</th>
+            <th>Gender</th>
+            <th>Age</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1234</td>
+                <td colspan="2">Rahul
+                <td>20</td>
+            </tr>      
+            <tr>
+                <td>1235</td>
+                <td>Pratim</td>
+                <td>male</td>
+                <td rowspan="3">23</td>
+            </tr>
+            <tr>
+                <td>1236</td>
+                <td>Dinda</td>
+                <td>male</td>
+                
+            </tr>
+            <tr>
+                <td>1237</td>
+                <td>sonali</td>
+                <td>Female</td>
+               
+            </tr>
+        </tbody>
+    </table>
+
+
+    <p><b style="color: skyblue;">Own create table</b></p>
+    <table border="4">
+        <tr>
+            <td>Column1</td>
+            <td>column2</td>
+            <td>Column3</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Row1 Cell1</td>
+            <td>Row1 Cell2</td>
+            <td>Row1 Cell3</td>
+        </tr>
+        <tr>
+            <td>row2 Cell2</td>
+            <td>Row2 Cell3</td>
+        </tr>
+        <tr>
+            <td colspan="3">Row3 Cell1</td>
+        </tr>
+    </table>
+
+
+    <p><b style="color:green;">Another <i style="color: red;">First</i> advance table</b></p>
+    <table border="3">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Full name</th>
+                <th>POsition</th>
+                <th>Salary</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Bill Gates</td>
+                <td>Founder Microsoft</td>
+                <td>$1000</td>
+                <td><Out>fds </Out>Company Founder</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Steve Jobs</td>
+                <td>Founder Apple</td>
+                <td>$1200</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Larry Page</td>
+                <td>Founder Google</td>
+                <td>$1100</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Mark Zukarbarg</td>
+                <td>Founder Faceboook</td>
+                <td>$1300</td>
+                <td></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Total Expanses:</td>
+                <td>$4600</td>
+            </tr>
+        </tfoot>
+    </table>

@@ -1,0 +1,46 @@
+*{
+    margin:0;padding: 0;
+}
+.back_colour{
+   color: aqua;background-color: rgba(201, 150, 39, 0.5); 
+}
+
+/* Hight & Wigth Prorperty & Visibility */
+.box{
+    height: 40px ;width: 50px;
+}
+#box1{
+    background-color: #4400ff;visibility: hidden;
+}
+#box2{
+    background-color: aquamarine; visibility: visible;
+}
+
+ /* Background Image Property  */
+#clone{
+    height: 100px ;width: 80px;
+    background-image:url(Myntra.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Practice Question set 2  */
+#bar{
+    margin: 0;padding: 0;
+    background-color: aquamarine;
+    color: rgb(8, 8, 8, 0.6);
+}
+main{
+    height: 500px; width: 965px;
+    background-color: rgb(142, 190, 190);
+}
+#back_image{
+        height: 200px;width: 300px;
+        background-image: url(boys-dark-blue.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-color:green;
+        /* Shorthand(color,image,repeat,attachment,position) */
+        /* background: green url(boys-dark-blue.png) no-repeat none center; */
+    }

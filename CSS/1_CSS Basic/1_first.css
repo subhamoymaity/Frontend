@@ -1,0 +1,22 @@
+h1{
+    color:red;
+}
+h2{
+    color: blue;
+}
+
+
+#idselector {
+    color: blueviolet;
+}
+ p{
+    color: darkorange;
+} 
+.classSelector {
+    color: darkgreen;
+}
+
+#first,#second{
+    color: paleturquoise;
+
+}
