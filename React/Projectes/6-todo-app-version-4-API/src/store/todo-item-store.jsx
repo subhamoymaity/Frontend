@@ -2,7 +2,7 @@ import React, { createContext, useState } from "react";
 
 export const todoItemsContext = createContext([]);
 
-/*  Also can gie this  (That will give auto completion )
+/*  Also can give this  (That will give auto completion )
 {todoItems[],
     addNewItem()=>{},
     deleteItem()=>{}

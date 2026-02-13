@@ -21,6 +21,6 @@ const FoodItems = ({ items }) => {
       ))}
     </ul>
   );
-};Ṅ
+};
 
 export default FoodItems;

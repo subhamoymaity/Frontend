@@ -30,12 +30,12 @@ function App() {
     //   { name: itemName, dueDate: itemDueDate },
     // ];
     // setTodoItems(newTodoItems);
-    setTodoItems((currValue) => {
+    setTodoItems((currValue) => {     // functional state update
       const newTodoItems = [
         ...currValue,
         { name: itemName, dueDate: itemDueDate },
       ];
-      return newTodoItems;
+      return newTodoItems; 
     });
 
          /*   Or  (In single line return is not important)*/ 
